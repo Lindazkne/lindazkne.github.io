@@ -57,7 +57,7 @@ const O = [
       {k:'texte', h:'Deux metteurs en scène', p:[
         'C’est l’histoire de deux metteurs en scène qui cherchent absolument à <mark>reproduire la fameuse scène de la mort de Cléopâtre</mark>. L’un est invisible ; l’autre est sur scène et reçoit ses ordres par téléphone.',
         'Ces ordres le font passer par la réalisation de quatorze tableaux, en changeant constamment de point de vue, pour tenter de trouver le plus juste : celui qui fera revivre de façon réaliste <mark>une scène que personne n’a vue</mark>, et que la peinture n’a cessé de réinventer.']},
-      {k:'video', src:'philopator.mp4', poster:'images/cleopatre/scenes/11-3.jpg', leg:'Philopatôr polymorphée, captation'},
+      {k:'video', src:'v/philopator-a.mp4#9.4|v/philopator-b.mp4#9.43', poster:'images/cleopatre/scenes/11-3.jpg', leg:'Philopatôr polymorphée, captation'},
       {k:'tableaux', h:'14 tableaux, 3 jours', dossier:'images/cleopatre/scenes/', rangs:[['01','02','03'],['04'],['05'],['06','08'],['07'],['09'],['10','12'],['11'],['13'],['14']], peintures:[['01','02','03','04','05'],['06','11','12','13','14']],
         r:{'01-1':1.269, '02-1':1.460, '03-1':1.396, '04-1':1.337, '04-3':1.495, '05-1':1.200, '05-2':1.495, '05-3':0.952, '06-1':1.525, '07-1':0.832, '07-2':0.853, '07-3':0.669, '08-1':0.699, '08-2':0.832, '09-1':1.413, '09-2':1.444, '10-2':0.755, '10-3':0.925, '11-2':1.495, '11-3':1.495, '12-2':1.495, '13-2':1.641, '13-3':1.495, '14-2':1.248, '14-3':1.431, 'modele-01':1.070, 'modele-02':1.330, 'modele-03':1.370, 'modele-04':0.968, 'modele-05':1.263, 'modele-06':1.395, 'modele-11':1.399, 'modele-12':1.342, 'modele-13':1.523, 'modele-14':1.749},
         liste:[
@@ -253,7 +253,7 @@ const O = [
       {k:'texte', h:'Une conversation entre deux rives', p:[
         'Un cybercafé reconstitué, <mark>ancien lieu de connexion entre ceux d’ici et ceux de là-bas</mark>. Isolé dans une cabine, casque sur les oreilles, le spectateur découvre un montage polyphonique de paroles recueillies au téléphone.',
         'Marocains de France et Marocains du Maroc se répondent : une conversation inédite sur les illusions et les désillusions de l’exil, et sur les faces cachées de l’immigration.']},
-      {k:'video', src:'zone-v5-1.mp4#390|zone-v5-2.mp4#206|zone-v5-3.mp4#230|zone-v5-4.mp4#320.84', poster:'images/zone/04.jpg', leg:'Zone de contact'},
+      {k:'video', src:'zone-v5-1.mp4#390|v/zone-2a.mp4#69|v/zone-2b.mp4#17|v/zone-2b1.mp4#17.5|v/zone-2b2.mp4#34.5|v/zone-2c.mp4#68|v/zone-3a.mp4#115|v/zone-3b.mp4#115|v/zone-4a.mp4#107|v/zone-4b.mp4#107|v/zone-4c.mp4#106.84', poster:'images/zone/04.jpg', leg:'Zone de contact'},
       {k:'texte', h:'Raconter les migrations', p:[
         'Des immigrés des années 1980, d’autres arrivés dans les années 2000, et des Marocains qui ne sont jamais partis. Ils n’ont pas la même histoire, mais <mark>chaque famille a quelqu’un de l’autre côté</mark>.',
         'Chacun raconte son rapport au Maroc et à l’immigration. Le montage fait dialoguer ces paroles, et laisse entendre des sentiments qui n’avaient pas toujours été exprimés.']},
