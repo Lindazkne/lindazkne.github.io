@@ -1,0 +1,90 @@
+/* Page Œuvres : les projets gravitent autour du Manifeste, une orbite par année. */
+body.ciel > main{display:block}
+#espace{position:relative;height:100svh;min-height:660px;overflow:hidden;color:#121316}
+.anneaux div{position:absolute;border-radius:50%;background:var(--c);transition:background .35s}
+.espace-tete{position:absolute;z-index:3;top:92px;left:0;right:0;max-width:1240px;margin:0 auto;padding:0 var(--g);pointer-events:none}
+.espace-tete h1{margin:0}
+.catalogue{position:absolute;right:var(--g);top:-8px;text-align:right;font:300 11px/1.5 "Host Grotesk",var(--sans);letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.catalogue i{display:inline-block;width:12px}
+@media (max-width:819px){.catalogue{top:8px}.catalogue i{display:block;width:0}}
+.catalogue b{font:400 10px/1.5 Michroma,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+
+@keyframes naitre{from{transform:scale(0)}}
+.anneaux i{-webkit-mask:var(--trous);mask:var(--trous);-webkit-mask-composite:source-in;mask-composite:intersect;position:absolute;border-radius:50%;border:1px solid rgba(107,100,112,.26);box-sizing:border-box;transition:border-color .35s}
+.anneaux span{position:absolute;translate:-50% -50%;padding:0 10px;background:var(--c);color:#121316;font:400 11px/1.1 "Host Grotesk",var(--sans);letter-spacing:0;transition:opacity .35s,background .35s}
+.anneaux div:not(.present,.actif,.trace,.avenir:hover) span{opacity:0}
+.anneaux .actif{--c:#C8FF1F!important}
+.anneaux .trace i{border:3px solid #C8FF1F}
+
+.centre{position:absolute;z-index:1;translate:-50% -50%;display:grid;place-items:center;border-radius:50%;background:#FF9C82;color:#121316;text-decoration:none;font:400 clamp(30px,2.7vw,38px) "Pinyon Script",cursive;transition:background .35s}
+.centre:focus-visible{background:#C8FF1F}
+
+#orbites{list-style:none;margin:0;padding:0}
+#orbites a{position:absolute;z-index:2;left:0;top:0;width:0;height:0;color:inherit;text-decoration:none;opacity:0;transition:opacity .3s}
+.la #orbites a{opacity:1}
+#orbites img{position:absolute;max-width:none;width:var(--r);height:var(--r);left:calc(var(--r)/-2);top:calc(var(--r)/-2);transition:scale .4s cubic-bezier(.2,1.6,.4,1);animation:flotter 5s ease-in-out calc(var(--i)*-1.3s) infinite alternate}
+#orbites .polysemie img{width:calc(var(--r)*.86);height:calc(var(--r)*.86);left:calc(var(--r)*-.43);top:calc(var(--r)*-.4)}
+#orbites .zone img{width:calc(var(--r)*1.1);height:calc(var(--r)*1.1);left:calc(var(--r)*-.55);top:calc(var(--r)*-.61)}
+@keyframes flotter{from{translate:0 -1.5px}to{translate:0 1.5px}}
+#orbites a:focus-visible img{scale:1.14}
+#orbites a:focus-visible{outline:none}
+#orbites a:focus-visible .nom{outline:2px solid;outline-offset:3px}
+#orbites .nom{position:absolute;top:calc(var(--r)*.52);left:-80px;width:160px;text-align:center;font-family:"Host Grotesk",var(--sans);font-size:14px;line-height:1.15;letter-spacing:-.01em}
+#orbites b{display:block;font:400 9.5px/1.4 Michroma,sans-serif;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+#orbites .moliere b{white-space:nowrap;margin:0 -30px}
+#orbites i{display:block;margin:1px -8px 0;font-style:normal;font-weight:300;font-size:12px;text-wrap:balance}
+#orbites i[lang=ar]{font:400 14px/1.5 Cairo,sans-serif}
+#orbites small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:980px){.espace-tete{top:128px}}
+@media (prefers-reduced-motion:reduce){.anneaux div,#orbites img{animation:none}}
+@media (min-width:820px){#orbites .atelier .nom{width:88px;left:-44px}#orbites .hamlet .nom{width:100px;left:-50px}}
+
+/* zoom à la souris */
+.zoom{position:absolute;inset:0;transform-origin:0 0}
+.espace-tete{transition:opacity .3s}
+.pres .espace-tete{opacity:0}
+.pres{cursor:grab;user-select:none;-webkit-user-select:none}
+.tenu,.tenu a{cursor:grabbing}
+
+/* survol : seulement à la souris, pour que le vert ne reste pas allumé sous le doigt */
+@media (hover:hover){.anneaux .avenir:hover{--c:#C8FF1F!important}.centre:hover{background:#C8FF1F}#orbites a:hover img{scale:1.14}}
+
+/* l’entrée : les orbites s’ouvrent lentement depuis le centre, puis leur ligne se trace */
+@property --tour{syntax:"<angle>";inherits:false;initial-value:360deg}
+.deploie .anneaux div{animation:naitre 1.9s cubic-bezier(.16,1,.3,1) calc(var(--k)*.1s) backwards}
+.deploie #orbites a{transform-origin:var(--cx) var(--cy);animation:suivre 1.9s cubic-bezier(.16,1,.3,1) calc(var(--k)*.1s) backwards}   /* l’œuvre est portée par son orbite */
+@keyframes suivre{from{scale:0;opacity:0}22%{opacity:0}55%{opacity:1}}
+.deploie .anneaux i{-webkit-mask:conic-gradient(from 90deg,#000 var(--tour),transparent 0),var(--trous);mask:conic-gradient(from 90deg,#000 var(--tour),transparent 0),var(--trous);-webkit-mask-composite:source-in;mask-composite:intersect;animation:tracer 1.5s cubic-bezier(.5,0,.2,1) calc(.3s + var(--k)*.1s) backwards}
+.deploie .centre{animation:naitre 1.4s cubic-bezier(.16,1,.3,1) backwards}
+.deploie .catalogue{animation:taper 1.7s steps(46) .4s backwards}
+.deploie .anneaux span{animation:paraitre .8s 1.7s backwards}
+@keyframes tracer{from{--tour:0deg}to{--tour:360deg}}
+@keyframes taper{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes paraitre{from{opacity:0}}
+
+/* son et zoom */
+.outils{position:absolute;z-index:4;right:var(--g);bottom:20px;display:flex;gap:4px}
+.outils button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;cursor:pointer;color:#121316}
+.outils svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.outils button:focus-visible{outline:1.5px solid}
+.son .ondes,.son[aria-pressed=true] .coupe{display:none}.son[aria-pressed=true] .ondes{display:inline}
+@media (hover:hover){.outils button:hover{background:rgba(255,255,255,.45)}}
+.titres,.outils [data-zoom]{display:none}
+
+/* téléphone : le même système, vu de plus loin. On s’approche avec deux doigts, un double appui ou les boutons */
+@media (max-width:819px){
+  #espace{min-height:0;touch-action:pan-y}
+  #espace.pres{touch-action:none}
+  .outils [data-zoom]{display:grid}
+  .centre{font-size:19px}
+  .anneaux span{display:none}
+  #orbites .nom{top:calc(var(--r)*.5);scale:calc(1/var(--z,1));transform-origin:50% 0;opacity:0;transition:opacity .25s;pointer-events:none}
+  .pres #orbites .nom{opacity:1;pointer-events:auto}
+  #orbites b,#orbites .moliere b{font-size:10px}
+  .titres{display:block;list-style:none;width:100%;margin:0 auto;padding-top:10px;padding-bottom:30px}
+  .titres a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(18,19,22,.18);color:#121316;text-decoration:none}
+  .titres b{font:400 10.5px/1.5 Michroma,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  .titres span{font:400 13px "Host Grotesk",var(--sans);white-space:nowrap}
+}
+.pres .outils button{background:rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
