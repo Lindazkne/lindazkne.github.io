@@ -819,6 +819,8 @@ button.lecteur{display:block;width:100%;padding:0;border:0;cursor:pointer;font:i
 .salle button:focus-visible{outline:1.5px solid;outline-offset:3px}
 .ecran{position:relative;place-self:center;width:min(100%,(100svh - 172px)*16/9);aspect-ratio:16/9}
 .ecran video{display:block;width:100%;height:100%;object-fit:contain;border-radius:16px;cursor:pointer}
+.yt-lecteur{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:16px;background:#000}
+.yt .commandes{visibility:hidden}
 .lance .rond{opacity:0;scale:1.5;pointer-events:none}
 .commandes{display:flex;align-items:center;gap:10px;height:72px;transition:opacity .5s}
 .commandes time{min-width:34px;text-align:center;font:400 12px "Host Grotesk",var(--sans);font-variant-numeric:tabular-nums}

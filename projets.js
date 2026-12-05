@@ -87,7 +87,7 @@ const O = [
         'Penser un hommage national au père de la langue française à travers un projet qui appelle à une participation collective : <mark>faire jouer Molière aux députés français</mark>, dans un spectacle à l’Assemblée nationale.',
         'L’œuvre s’appuie sur un mashup de 16 pièces de Molière, après une étude des personnages et des sujets qu’elles abordent, et un travail de découpage et de collage pour adapter son œuvre à notre époque, dans le cadre d’une séance parlementaire, que dis-je, une session extraordinaire !',
         'Deux hémicycles se font face : celui des élus, et celui des comédiens. Les véritables députés interrogent les comédiens députés et s’engagent dans un jeu de miroir verbal, avec les codes et le vocabulaire politique d’aujourd’hui. <mark>Ils sont amenés à voir ce qu’ils sont dans leur représentation.</mark>']},
-      {k:'video', src:'videos/moliere.mp4', poster:'images/moliere-poster.jpg', leg:'Présentation du projet'},
+      {k:'video', src:'yt:n8eqay8Lrd4', poster:'images/moliere-poster.jpg', leg:'Présentation du projet'},
       {k:'texte', h:'L’ordre du jour', p:[
         '<b>Acte I. La santé.</b> Entre rationalité et bon sens : le statut de médecin et sa remise en cause.',
         '<b>Acte II. La place des femmes.</b> La séance est suspendue, et l’Assemblée devient témoin d’une conversation qui ne lui était pas destinée.',
@@ -111,7 +111,7 @@ const O = [
         [4,'L’ingénierie de la situation','<b>Marc Abélès</b>, dans <i>Un ethnologue à l’Assemblée</i> (2000), étudie l’Assemblée nationale de l’intérieur. Je pars aussi d’une immersion, puis j’en fais une mise en scène.']]},
       {k:'texte', h:'Les entretiens', p:[
         'Tout commence par des appels. Au printemps 2021, des députés et leurs collaborateurs répondent en visioconférence à une proposition inattendue : jouer Molière à l’Assemblée nationale.']},
-      {k:'video', src:'videos/entretiens.mp4', poster:'images/entretiens.jpg', leg:'Les entretiens'},
+      {k:'video', src:'yt:NMbDMZeYdVE', poster:'images/entretiens.jpg', leg:'Les entretiens'},
       {k:'texte', h:'Une infiltration au long cours', p:[
         'En juin 2021, la présidence de l’Assemblée nationale donne un avis favorable, et la Galerie des Fêtes est envisagée pour accueillir la séance. L’élection présidentielle de 2022 interrompt tout.',
         'Le projet devient alors une enquête : des années de correspondances, d’appels et de rendez-vous avec les bureaux des députés, des ministères et de la présidence. Ces archives deviennent à leur tour la matière d’autres pièces.']},

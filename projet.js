@@ -26,13 +26,16 @@ function cinema(racine, an){
   const etat = () => { l.classList.toggle('joue', !v.paused); $('.jouer').setAttribute('aria-label', v.paused ? 'Lecture' : 'Pause'); reveiller(); };
   let essais = 0, repos, video = '';
   const deplier = b => { const r = b.getBoundingClientRect(), p = `inset(${Math.max(0, r.top)}px ${innerWidth - r.right}px ${Math.max(0, innerHeight - r.bottom)}px ${r.left}px round 24px)`; if (!matchMedia('(prefers-reduced-motion:reduce)').matches) l.animate([{clipPath:p}, {clipPath:'inset(0px 0px 0px 0px round 0px)'}], {duration:700, easing:'cubic-bezier(.7,0,.15,1)'}); };
-  vignettes.forEach(b => b.onclick = () => { if (video !== b.dataset.video) { monter(video = b.dataset.video); essais = 0; } v.poster = b.querySelector('img').src; $('b').textContent = b.dataset.titre; c.showModal(); document.documentElement.classList.add('fige'); $('.lancer').focus({focusVisible:false}); placer(); deplier(b); });
+  vignettes.forEach(b => b.onclick = () => { const yt = b.dataset.video.startsWith('yt:'); l.classList.toggle('yt', yt); if (yt) { v.removeAttribute('src'); video = b.dataset.video; } else if (video !== b.dataset.video) { monter(video = b.dataset.video); essais = 0; } v.poster = b.querySelector('img').src; $('b').textContent = b.dataset.titre; c.showModal(); document.documentElement.classList.add('fige'); $('.lancer').focus({focusVisible:false}); placer(); deplier(b); });
   const plein = oui => { l.classList.toggle('plein', oui); $('.grand').setAttribute('aria-label', oui ? 'Quitter le plein écran' : 'Plein écran'); reveiller(); };
   const reveiller = () => { l.classList.remove('calme'); clearTimeout(repos); repos = setTimeout(() => !v.paused && l.classList.add('calme'), 2600); };
   const quitter = () => { if (document.fullscreenElement) document.exitFullscreen(); plein(false); };
-  $('.jouer').onclick = $('.lancer').onclick = v.onclick = basculer; $('.fermer').onclick = () => c.close();
+  $('.jouer').onclick = v.onclick = basculer;
+  /* les vidéos longues sont sur YouTube : le lecteur s'ouvre dans la même salle, seulement après le clic */
+  $('.lancer').onclick = () => { if (!l.classList.contains('yt')) return basculer(); const f = document.createElement('iframe'); f.className = 'yt-lecteur'; f.src = `https://www.youtube-nocookie.com/embed/${video.slice(3)}?autoplay=1&rel=0&modestbranding=1`; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = $('b').textContent; $('.ecran').append(f); l.classList.add('lance'); };
+ $('.fermer').onclick = () => c.close();
   c.onclick = e => { if (e.target === l) c.close(); };
-  c.onclose = () => { v.pause(); l.classList.remove('lance'); quitter(); document.documentElement.classList.remove('fige'); };
+  c.onclose = () => { v.pause(); c.querySelector('.yt-lecteur')?.remove(); l.classList.remove('lance'); quitter(); document.documentElement.classList.remove('fige'); };
   c.oncancel = e => { if (l.classList.contains('plein')) { e.preventDefault(); quitter(); } };
   v.onplay = () => { l.classList.add('lance'); etat(); suivre(); }; v.onpause = etat;
   v.onloadedmetadata = v.ontimeupdate = v.onseeked = placer;
