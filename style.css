@@ -1062,3 +1062,7 @@ summary + .r-date{margin-top:34px}
 .pages .jeu{margin:2px 0 11px;text-align:center;font:italic 400 13px/1.5 "Host Grotesk",var(--sans)}
 /* les photos, légendées comme des planches documentaires */
 .pages figcaption b{font:400 11px/1.5 Michroma,var(--sans);margin-right:10px;white-space:nowrap}
+
+/* liens externes dans la fiche (site du club, jeu en ligne) */
+.p-meta dd a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.p-meta dd a:hover{text-decoration-color:#39FF14;text-decoration-thickness:3px}

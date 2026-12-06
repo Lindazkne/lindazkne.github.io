@@ -214,7 +214,7 @@ const O = [
 
   {id:'tsahal', y:'2024', t:'Tsahal Videogame', s:'Installation vidéo et jeu', type:'Installation vidéo', lieu:'Galerie Tesson, Paris',
     vignette:'images/tsahal.jpg', theme:['Guerre virtualisée'],
-    meta:[['Date','Décembre 2024'],['Lieu','Galerie Tesson, Paris 11ᵉ'],['Exposition','From South to South : Moroccan Artists for Palestine'],['Photographie','Meddy&nbsp;Aït']],
+    meta:[['Date','Décembre 2024'],['Lieu','Galerie Tesson, Paris 11ᵉ'],['Exposition','From South to South : Moroccan Artists for Palestine'],['Photographie','Meddy&nbsp;Aït'],['Le jeu','<a href="https://lindazkne.github.io/tsahal-videogame/" target="_blank" rel="noopener">Jouer en ligne ↗</a>']],
     lead:'La dilution de la responsabilité individuelle dans un conflit hyper-numérisé.',
     blocs:[
       {k:'texte', h:'Entrer dans la conversation', p:[
@@ -289,7 +289,7 @@ const O = [
 
   {id:'csan', y:'2025', t:'CSAN', s:'Club des Sociétaires de l’Assemblée nationale', type:'Club', lieu:'Paris',
     vignette:'images/csan-pastille.png', theme:['Institutions'],
-    meta:[['Nom','Club des Sociétaires de l’Assemblée nationale'],['Soutient','L’Assemblée de Molière']],
+    meta:[['Nom','Club des Sociétaires de l’Assemblée nationale'],['Soutient','L’Assemblée de Molière'],['Site','<a href="https://clubsan.fr" target="_blank" rel="noopener">clubsan.fr ↗</a>']],
     lead:'Faire du théâtre un acteur du véritable débat public.',
     blocs:[
       {k:'image', src:'images/csan-site.jpg', leg:'Le site du club'},
