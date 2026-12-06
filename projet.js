@@ -116,7 +116,7 @@ function cinema(racine, an){
     <div class="p-tete">
       <div>
         <span class="p-an">${o.y}</span>
-        <h1>${o.t}</h1>
+        <h1>${o.puce ? `<img class="p-puce" src="${o.puce}" alt="">` : ''}${o.t}</h1>
         <p class="p-sous">${o.s}</p>${o.ar ? `<p class="p-sous" lang="ar" dir="rtl">${o.ar}</p>` : ''}
         <div class="p-themes">${o.theme.map(t => `<span>${t}</span>`).join('')}</div>
       </div>

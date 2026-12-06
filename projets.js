@@ -288,11 +288,10 @@ const O = [
     ]},
 
   {id:'csan', y:'2025', t:'CSAN', s:'Club des Sociétaires de l’Assemblée nationale', type:'Club', lieu:'Paris',
-    vignette:'images/csan-pastille.png', theme:['Institutions'],
+    vignette:'images/csan-pastille.png', puce:'images/csan-cocarde.png', theme:['Institutions'],
     meta:[['Nom','Club des Sociétaires de l’Assemblée nationale'],['Soutient','L’Assemblée de Molière'],['Site','<a href="https://clubsan.fr" target="_blank" rel="noopener">clubsan.fr ↗</a>']],
     lead:'Faire du théâtre un acteur du véritable débat public.',
     blocs:[
-      {k:'image', src:'images/csan-site.jpg', leg:'Le site du club'},
       {k:'texte', h:'Le club', p:[
         'Le Club des Sociétaires de l’Assemblée nationale (CSAN) est un club de soutien au projet de spectacle inter-institutionnel L’Assemblée de Molière ou l’Impromptu(e) du Palais-Bourbon.',
         'Il réunit <mark>des artistes, des penseurs, des citoyens, des figures politiques et des fonctionnaires d’État</mark> autour d’une ambition commune : faire du théâtre un acteur du véritable débat public. Le CSAN accompagne cette démarche pensée pour l’Assemblée nationale, mais aussi destinée à investir d’autres espaces politiques et culturels.']},
