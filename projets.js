@@ -214,7 +214,7 @@ const O = [
 
   {id:'tsahal', y:'2024', t:'Tsahal Videogame', s:'Installation vidéo et jeu', type:'Installation vidéo', lieu:'Galerie Tesson, Paris',
     vignette:'images/tsahal.jpg', theme:['Guerre virtualisée'],
-    meta:[['Date','Décembre 2024'],['Lieu','Galerie Tesson, Paris 11ᵉ'],['Exposition','From South to South : Moroccan Artists for Palestine'],['Photographie','Meddy&nbsp;Aït'],['Le jeu','<a href="https://lindazkne.github.io/tsahal-videogame/" target="_blank" rel="noopener">Jouer en ligne ↗</a>']],
+    meta:[['Date','Décembre 2024'],['Lieu','Galerie Tesson, Paris 11ᵉ'],['Exposition','From South to South : Moroccan Artists for Palestine'],['Photographie','Meddy&nbsp;Aït']],
     lead:'La dilution de la responsabilité individuelle dans un conflit hyper-numérisé.',
     blocs:[
       {k:'texte', h:'Entrer dans la conversation', p:[
@@ -236,7 +236,7 @@ const O = [
         'Le jeu est construit avec les échanges enregistrés. Le joueur choisit une session, gagne la confiance du soldat, puis pose ses questions : la mort, la politique, l’origine. <mark>Quand le soldat quitte l’appel, c’est le K.O.</mark>',
         'Chaque session montre un rapport différent à la guerre : l’un garde des armes, un autre renvoie tout à la politique, un troisième raconte ses onze jours à la base et ses trois jours à la maison. Le joueur avance avec les codes qu’ils connaissent, des niveaux, des jauges, des quêtes.',
         'Ces quêtes ouvrent peu à peu une autre couche. Après deux K.O., un dossier se déverrouille : la correspondance avec Yaser. Le joueur passe alors de la vue du drone au sol, et suit son parcours pendant la guerre.']},
-      {k:'bientot', h:'Jouer à Tsahal Videogame', p:'Le jeu est en cours de développement. Il sera jouable ici, directement sur le site.'},
+      {k:'bientot', h:'Jouer à Tsahal Videogame', p:'Le jeu est jouable en ligne, directement dans le navigateur.', lien:'https://lindazkne.github.io/tsahal-videogame/', bouton:'Jouer en ligne ↗'},
       {k:'pioche', h:'Point de rupture', sous:'Jeu de cartes psychologique, 2 joueurs', dos:'images/rupture/dos.jpg', n:18, dossier:'images/rupture/', p:[
         'Chaque joueur commence avec cent points d’équilibre mental et cherche à réduire à zéro ceux de son adversaire, par des questions et des actions déstabilisantes. Les cartes Miroir renvoient l’attaque à celui qui l’a lancée.',
         'En hommage à toutes les victimes de ce jeu macabre qu’est la guerre.']},
