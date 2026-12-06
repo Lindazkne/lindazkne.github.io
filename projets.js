@@ -213,7 +213,7 @@ const O = [
       {k:'bientot', h:'Le film', p:'Le film arrive bientôt.'}]},
 
   {id:'tsahal', y:'2024', t:'Tsahal Videogame', s:'Installation vidéo et jeu', type:'Installation vidéo', lieu:'Galerie Tesson, Paris',
-    vignette:'images/tsahal.jpg', theme:['Guerre virtualisée'],
+    vignette:'images/tsahal.jpg', theme:['Virtualisation de la guerre'],
     meta:[['Date','Décembre 2024'],['Lieu','Galerie Tesson, Paris 11ᵉ'],['Exposition','From South to South : Moroccan Artists for Palestine'],['Photographie','Meddy&nbsp;Aït']],
     lead:'La dilution de la responsabilité individuelle dans un conflit hyper-numérisé.',
     blocs:[
