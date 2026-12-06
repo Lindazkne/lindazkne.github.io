@@ -220,7 +220,7 @@ const O = [
       {k:'texte', h:'Entrer dans la conversation', p:[
         'Le projet naît d’un désir de confrontation directe avec une société israélienne que l’artiste percevait, à travers les réseaux sociaux, comme <mark>déconnectée d’une guerre d’une violence inouïe</mark>. Elle passe par Ome.tv, une plateforme de chat vidéo où l’on rencontre des inconnus au hasard, et utilise la géolocalisation pour les trouver.',
         'Elle y rencontre surtout de très jeunes soldats, de 18 à 23 ans. Ils s’ennuient, parlent de PlayStation, cherchent à tromper l’attente. C’est là, sur un site fait pour se distraire, que l’absurdité de cette guerre apparaît.']},
-      {k:'video', src:'videos/tsahal.mp4', poster:'images/tsahal-jeu.jpg', leg:'Tsahal Videogame', net:true},
+      {k:'video', src:'yt:RMbCZvbQQAI', poster:'images/tsahal-jeu.jpg', leg:'Tsahal Videogame', net:true},
       {k:'texte', h:'Une question-seuil', p:[
         'La discussion commence légèrement, puis une question la fait basculer : <mark>« As-tu déjà tué ? »</mark> L’interlocuteur quitte la posture collective, celle de l’uniforme et de l’obéissance, pour revenir à un acte précis. Les silences s’installent, les mots se raréfient, et souvent il coupe l’appel.']},
       {k:'image', src:'images/tsahal.jpg', leg:'Vue de l’installation', credit:'© Meddy&nbsp;Aït', large:true},
