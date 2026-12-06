@@ -1068,3 +1068,4 @@ summary + .r-date{margin-top:34px}
 .p-meta dd a:hover{text-decoration-color:#39FF14;text-decoration-thickness:3px}
 /* logo en puce devant le titre d'une fiche (CSAN) */
 .p-puce{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:.04em;margin-right:.22em;object-fit:cover}
+.p-liens img[src*="cocarde"]{border-radius:50%}

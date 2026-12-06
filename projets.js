@@ -288,7 +288,7 @@ const O = [
     ]},
 
   {id:'csan', y:'2025', t:'CSAN', s:'Club des Sociétaires de l’Assemblée nationale', type:'Club', lieu:'Paris',
-    vignette:'images/csan-pastille.png', puce:'images/csan-cocarde.png', theme:['Institutions'],
+    vignette:'images/csan-cocarde.png', puce:'images/csan-cocarde.png', theme:['Institutions'],
     meta:[['Nom','Club des Sociétaires de l’Assemblée nationale'],['Soutient','L’Assemblée de Molière'],['Site','<a href="https://clubsan.fr" target="_blank" rel="noopener">clubsan.fr ↗</a>']],
     lead:'Faire du théâtre un acteur du véritable débat public.',
     blocs:[
