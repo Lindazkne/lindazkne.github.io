@@ -223,7 +223,7 @@ const O = [
       {k:'video', src:'yt:RMbCZvbQQAI', poster:'images/tsahal-jeu.jpg', leg:'Tsahal Videogame', net:true},
       {k:'texte', h:'Une question-seuil', p:[
         'La discussion commence légèrement, puis une question la fait basculer : <mark>« As-tu déjà tué ? »</mark> L’interlocuteur quitte la posture collective, celle de l’uniforme et de l’obéissance, pour revenir à un acte précis. Les silences s’installent, les mots se raréfient, et souvent il coupe l’appel.']},
-      {k:'image', src:'images/tsahal.jpg', leg:'Vue de l’installation', credit:'© Meddy&nbsp;Aït', large:true},
+      {k:'galerie', cols:2, credit:'© Meddy&nbsp;Aït', imgs:[['images/tsahal-visiteurs.jpg','Les visiteurs face à l’écran'],['images/tsahal-ecran.jpg','Vue de l’installation']]},
       {k:'texte', h:'La guerre virtualisée', p:[
         'Tsahal Videogame reprend les outils de la guerre à distance : l’interface, la webcam, la vue du drone, les codes du war game. L’artiste <mark>les retourne vers les soldats et leur tend un miroir</mark>.',
         'Le projet rejoint les recherches de <b>Harun Farocki</b>. Dans <i>War at a Distance</i> (2003), il étudie les images produites par les machines de guerre et la distance qu’elles installent avec l’acte. Dans <i>Serious Games</i> (2009-2010), il filme l’armée américaine, qui entraîne ses soldats sur des jeux vidéo puis soigne leurs traumatismes avec des simulations.',
