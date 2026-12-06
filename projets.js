@@ -147,6 +147,7 @@ const O = [
       {k:'texte', h:'Un plateau, un débat', p:[
         'Archives audiovisuelles, entretiens avec des élus et interventions fictionnelles : l’émission rejoue tous les codes d’un plateau en direct pour débattre du projet L’Assemblée de Molière.',
         'Pour la construire, je me suis rendue à plusieurs reprises sur des plateaux d’émissions en direct afin d’en analyser le mécanisme, puis j’ai calqué la mise en scène exactement sur ces formes existantes. Entre documentaire et fiction, le débat devient un espace de réflexion sur la sacralité des institutions.']},
+      {k:'video', src:'yt:kGJhS27ENyU', poster:'images/emission-6.jpg', leg:'Émission spéciale, captation'},
       {k:'galerie', cols:2, credit:'© Béryl&nbsp;Libault', imgs:[
         ['images/emission-2.jpg','Le plateau'],['images/emission-3.jpg','Le public'],
         ['images/emission-5.jpg','Archives projetées'],['images/emission-6.jpg','Pendant l’émission']]},
