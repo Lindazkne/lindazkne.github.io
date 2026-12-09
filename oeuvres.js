@@ -22,7 +22,7 @@
     g.innerHTML = `<i></i><span>${an}</span>`; fond.prepend(g); return g; });
 
   const P = TOUT.map((o, i) => { const li = document.createElement('li'), k = rang(o);
-    li.innerHTML = `<a href="${o.lien || 'projet.html#' + o.id}"><img alt="" src="images/pictos/${o.id}.webp" style="--i:${i}"><span class="nom"><b>${o.t}</b>${COMPLET.includes(o.id) ? `<i>${o.s.replace('-', '\u2011')}</i>` : ''}${o.ar ? `<i lang="ar" dir="rtl">${o.ar}</i>` : ''}${o.lien ? '' : `<small>${o.y}</small>`}</span></a>`;
+    li.innerHTML = `<a href="${o.lien || 'projet.html#' + o.id}"><img alt="" src="images/pictos/${o.id}.webp" style="--i:${i}"><span class="nom"><b>${o.t}</b>${COMPLET.includes(o.id) ? `<i>${o.s.replace('-', '\u2011')}</i>` : ''}${o.ar ? `<i lang="ar" dir="rtl">${o.ar}</i>` : ''}${o.lien ? '' : `<small>${o.depuis ? o.depuis + ' — ' + o.fin : o.y}</small>`}</span></a>`;
     li.className = o.id; liste.append(li); const a = li.firstChild, p = {o, i, k, a, angle:PLACE[o.id] ?? i * 137}; a.style.setProperty('--k', o.haut ? ANS.length - 1 : k);
     const allumer = oui => anneaux.forEach((g, n) => ANS[n] >= (o.depuis || +o.y) && ANS[n] <= (o.fin || +o.y) && g.classList.toggle(o.depuis ? 'trace' : 'actif', oui));
     a.onpointerenter = e => e.pointerType === 'mouse' && allumer(true); a.onfocus = () => a.matches(':focus-visible') && allumer(true); a.onpointerleave = a.onblur = () => p !== choisi && allumer(false); p.allumer = allumer; return p; });
@@ -120,16 +120,17 @@
 
   /* ---------- Téléphone : le système déroulé. Les orbites deviennent des bandes, une par année, la plus récente au plus près du Manifeste ---------- */
   const der = document.createElement('section'); der.className = 'deroule'; der.setAttribute('aria-label', 'Les projets, une bande par année');
-  const ligne = o => `<a class="d-oeuvre" href="${o.lien || 'projet.html#' + o.id}"><img alt="" src="images/pictos/${o.id}.webp" loading="lazy"><span><b>${o.t}</b><i>${o.s.replace('-', '‑')}</i>${o.ar ? `<i lang="ar" dir="rtl">${o.ar}</i>` : ''}</span><em aria-hidden="true">↗</em></a>`;
+  /* une œuvre qui court sur plusieurs années (Molière, CSAN) porte sa durée, et trace ses bandes quand elle s’allume */
+  const ligne = o => `<a class="d-oeuvre" href="${o.lien || 'projet.html#' + o.id}"${o.depuis && !o.lien ? ` data-depuis="${o.depuis}" data-fin="${o.fin}"` : ''}><img alt="" src="images/pictos/${o.id}.webp" loading="lazy"><span><b>${o.t}</b><i>${o.s.replace('-', '‑')}</i>${o.ar ? `<i lang="ar" dir="rtl">${o.ar}</i>` : ''}${o.depuis && !o.lien ? `<small>${o.depuis} — ${o.fin}</small>` : ''}</span><em aria-hidden="true">↗</em></a>`;
   const bandes = ANS.map((an, k) => { const ici = O.filter(o => +o.y === an); return {an, k, ici}; });
   der.innerHTML = `<div class="d-tete"><h1>Œuvres</h1><p class="mono">Une orbite par année,<br>la plus récente au plus près du Manifeste</p></div>
     <a class="d-centre" href="recherche.html">Manifeste</a>
-    <div class="d-bandes">${bandes.map(({an, k, ici}) => `<div class="d-bande${ici.length ? '' : ' vide'}${an > PRESENT ? ' avenir' : ''}" style="--c:${COULEURS[Math.min(k, COULEURS.length - 1)]};--n:${ANS.length + 2 - k}"><span class="d-an">${an}</span>${ici.map(ligne).join('')}</div>`).join('')}
+    <div class="d-bandes">${bandes.map(({an, k, ici}) => `<div class="d-bande${ici.length ? '' : ' vide'}${an > PRESENT ? ' avenir' : ''}" data-an="${an}" style="--c:${COULEURS[Math.min(k, COULEURS.length - 1)]};--n:${ANS.length + 2 - k}"><span class="d-an">${an}</span>${ici.map(ligne).join('')}</div>`).join('')}
       <div class="d-bande series" style="--c:#FDEEF4;--n:1"><span class="d-an">2018 — 2024</span>${TOUT.filter(o => o.lien).map(o => ligne({...o, s:'Série'})).join('')}</div></div>`;
   scene.after(der);
   /* l’œuvre au milieu de l’écran s’allume, comme au survol sur ordinateur */
   const oeuvres = [...der.querySelectorAll('.d-oeuvre')];
-  let allume = null, attente = 0; const centrer = () => { attente = 0; if (!der.offsetParent) return; const m = innerHeight / 2; let mieux = null, d = 1e9; oeuvres.forEach(a => { const r = a.getBoundingClientRect(), e = Math.abs(r.top + r.height / 2 - m); if (e < d) { d = e; mieux = a; } }); if (d > innerHeight * .4) mieux = null; if (mieux !== allume) { allume?.classList.remove('ici'); mieux?.classList.add('ici'); allume = mieux; } };
+  let allume = null, attente = 0; const centrer = () => { attente = 0; if (!der.offsetParent) return; const m = innerHeight / 2; let mieux = null, d = 1e9; oeuvres.forEach(a => { const r = a.getBoundingClientRect(), e = Math.abs(r.top + r.height / 2 - m); if (e < d) { d = e; mieux = a; } }); if (d > innerHeight * .4) mieux = null; if (mieux !== allume) { allume?.classList.remove('ici'); mieux?.classList.add('ici'); allume = mieux; const de = +mieux?.dataset.depuis, a = +mieux?.dataset.fin; der.querySelectorAll('.d-bande[data-an]').forEach(b => b.classList.toggle('trace', b.dataset.an >= de && b.dataset.an <= a)); } };
   addEventListener('scroll', () => { attente ||= requestAnimationFrame(centrer); }, {passive:true}); addEventListener('resize', centrer); centrer();
   const parait = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); parait.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   oeuvres.forEach(a => { parait.observe(a); });

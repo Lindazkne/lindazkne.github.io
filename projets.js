@@ -78,7 +78,7 @@ const O = [
         'Trois jours de représentation : direction de 24 comédiens, plannings, déplacements, régie et accessoires. Une première expérience de ce qui deviendra le cœur de la pratique : <mark>orchestrer une mécanique de précision pour fabriquer une image crédible</mark>.']}
     ]},
 
-  {id:'moliere', y:'2021', t:'L’Assemblée de Molière', s:'ou l’Impromptu(e) du Palais-Bourbon', type:'Spectacle-performance', lieu:'Projet en cours',
+  {id:'moliere', y:'2021', depuis:2021, fin:2028, t:'L’Assemblée de Molière', s:'ou l’Impromptu(e) du Palais-Bourbon', type:'Spectacle-performance', lieu:'Projet en cours',
     vignette:'images/moliere-poster.jpg', theme:['Commencé pendant les études', 'Simulacre politique', 'Institutions'],
     meta:[['Depuis','2021'],['Forme','Spectacle inter-institutionnel'],['Destiné à','l’Assemblée nationale'],['Soutien','Club des Sociétaires de l’Assemblée nationale (CSAN)']],
     lead:'Un véritable coup de théâtre au cœur des institutions : faire jouer Molière aux députés, dans une session extraordinaire présidée par Molière lui-même.',
@@ -206,7 +206,7 @@ const O = [
 
   {id:'fete', y:'2022', t:'Jour de fête', ar:'يوم الحفلة', s:'Yawm el hafala', type:'Film', lieu:'Le Sample, Bagnolet',
     theme:[],
-    meta:[['Date','Octobre 2022'],['Lieu','Le Sample, Bagnolet'],['Exposition','Première exposition du collectif Taxiphone']],
+    meta:[['Date','Octobre 2022'],['Lieu','Le Sample, Bagnolet'],['Exposition','Première exposition du collectif Taxiphone'],['Prochaine projection','Vidéodrome 2, Marseille · 2027']],
     lead:'Un film sur la mémoire, la transmission et les souvenirs que l’on rapporte du Maroc.',
     blocs:[
       {k:'texte', h:'Filmer avant de repartir', p:[
@@ -298,7 +298,7 @@ const O = [
       {k:'bientot', h:'La captation', p:'La captation de la cérémonie est en cours de montage.'}
     ]},
 
-  {id:'csan', y:'2025', t:'CSAN', s:'Club des Sociétaires de l’Assemblée nationale', type:'Club', lieu:'Paris',
+  {id:'csan', y:'2025', depuis:2025, fin:2030, t:'CSAN', s:'Club des Sociétaires de l’Assemblée nationale', type:'Club', lieu:'Paris',
     vignette:'images/csan-cocarde.png', puce:'images/csan-cocarde.png', theme:['Institutions'],
     meta:[['Nom','Club des Sociétaires de l’Assemblée nationale'],['Soutient','L’Assemblée de Molière'],['Site','<a href="https://clubsan.fr" target="_blank" rel="noopener">clubsan.fr ↗</a>']],
     lead:'Faire du théâtre un acteur du véritable débat public.',

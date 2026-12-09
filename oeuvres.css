@@ -144,3 +144,10 @@ body.ciel > main{display:block}
   .d-oeuvre:not(.vu) span,.d-oeuvre:not(.vu) em{opacity:0}
 }
 @media (max-width:819px) and (prefers-reduced-motion:reduce){.d-oeuvre img{animation:none!important;transition:none}.d-oeuvre:not(.vu) img,.d-oeuvre:not(.vu) span,.d-oeuvre:not(.vu) em{opacity:1;translate:none}}
+/* téléphone : une œuvre qui court sur plusieurs années trace ses bandes en vert, comme ses orbites sur ordinateur */
+@media (max-width:819px){
+  .d-oeuvre small{display:block;margin-top:5px;font:400 10px/1.3 "DM Mono",monospace;letter-spacing:.06em;color:rgba(18,19,22,.5)}
+  .d-bande{transition:box-shadow .5s}
+  .d-bande.trace{box-shadow:inset 0 -3px 0 #C8FF1F}
+  .d-bande.trace .d-an{color:#121316;opacity:1}
+}
