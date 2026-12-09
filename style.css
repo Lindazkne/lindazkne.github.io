@@ -1075,3 +1075,7 @@ summary + .r-date{margin-top:34px}
 .p-jouer p{color:rgba(255,255,255,.82)}
 .p-jouer .mono{background:#fff;color:#121316;padding:12px 20px;font-size:13px;transition:background .25s,color .25s,transform .25s}
 .p-jouer:hover .mono{background:#39FF14;color:#121316;transform:translateY(-1px)}
+/* contact : quatre cartes (écrire, dossier, instagram, ville) */
+.contact-grille{grid-template-columns:1.3fr 1fr 1fr 1fr}
+@media (max-width:1100px){.contact-grille{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.contact-grille{grid-template-columns:1fr}}
