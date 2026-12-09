@@ -132,7 +132,7 @@ const O = [
         'Ils partent de leur quotidien, de leurs préoccupations et de leurs combats, pour en faire des discours parlementaires. <mark>Ils sont les auteurs et les interprètes de leur propre parole politique.</mark>',
         'Au terme de cette année, ce sont eux, L’Assemblée de Molière. Ils siègent en séance extraordinaire, face aux élus, dans un lieu de pouvoir.']},
       {k:'recit', h:'Le parcours', sous:'2027, huit ateliers itinérants dans Paris', dates:[
-        ['Mars — Nov.','Huit ateliers','Dans des lieux de quartier des 8e, 9e, 17e et 18e arrondissements. Douze à quinze habitants par séance, sans expérience du théâtre.'],
+        ['Mars — Nov.','Huit ateliers','Un parcours porté par Les Amis de la Place de Clichy, dans des lieux de quartier des 8e, 9e, 17e et 18e arrondissements. Douze à quinze habitants par séance, sans expérience du théâtre.'],
         ['3 heures','Une séance','Prise de parole et débat, écriture du discours, direction d’acteur, puis l’assemblée elle-même : chacun monte à la tribune. <mark>Les témoignages deviennent des interventions parlementaires.</mark>'],
         ['Août','Le montage','Relire, structurer et assembler les discours nés des premiers ateliers.'],
         ['Déc. 2027','La restitution','Une séance publique réunit la troupe des volontaires.'],
