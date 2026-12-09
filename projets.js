@@ -319,7 +319,7 @@ const O = [
       {k:'bandeau', id:'moliere', img:'images/moliere-poster.jpg'}
     ]},
 
-  {id:'atelier', y:'2026', t:'Atelier itinérant', s:'Autour de L’Assemblée de Molière', type:'Atelier participatif', lieu:'En cours',
+  {id:'atelier', y:'2026', depuis:2026, fin:2028, t:'Atelier itinérant', s:'Autour de L’Assemblée de Molière', type:'Atelier participatif', lieu:'En cours',
     vignette:'images/moliere-palais.jpg', theme:['Institutions', 'En cours'],
     meta:[['Depuis','2026'],['Forme','Atelier itinérant et participatif'],['Prolonge','L’Assemblée de Molière']],
     lead:'Des habitants forment une assemblée citoyenne et prennent la parole face aux élus, qui redeviennent, le temps d’une séance, des habitants.',

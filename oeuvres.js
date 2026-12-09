@@ -12,7 +12,7 @@
   const PLACE = {atelier:180, zone:350, polysemie:31, csan:90, miss:300, tsahal:58, emission:143, fete:243, moliere:197, cleo:320, hamlet:3, peinture:90};
   /* bord de chaque anneau, du centre à l’extérieur (1 = le bord du rose) : le dernier est plus large, pour laisser une marge */
   const BORDS_TEL = [.2, .218, .236, .254, .272, .37, .455, .535, .605, .68, .755, .815, .895, 1];
-  const BORDS = [.13, .155, .18, .205, .23, .33, .425, .51, .585, .67, .75, .81, .885, 1];
+  const BORDS = [.13, .17, .21, .25, .29, .37, .445, .51, .585, .67, .75, .81, .885, 1];
   const COULEURS = ['#E55F9E','#E767A2','#E96EA6','#EB75AB','#ED7DB0','#EF87B7','#F193BF','#F3A0C6','#F5ACCE','#F7B9D5','#F9C5DD','#FAD1E4','#FCE3EE'];
 
   /* les années à venir ont déjà leur orbite, vide, au plus près du Manifeste ; leur date apparaît au survol */

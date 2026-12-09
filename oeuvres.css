@@ -151,3 +151,4 @@ body.ciel > main{display:block}
   .d-bande.trace{box-shadow:inset 0 -3px 0 #C8FF1F}
   .d-bande.trace .d-an{color:#121316;opacity:1}
 }
+@media (max-width:819px){.d-bande.vide.avenir{padding-top:48px;padding-bottom:10px}}
