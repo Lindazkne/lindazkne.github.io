@@ -116,16 +116,27 @@ const O = [
         'En juin 2021, la présidence de l’Assemblée nationale donne un avis favorable, et la Galerie des Fêtes est envisagée pour accueillir la séance. L’élection présidentielle de 2022 interrompt tout.',
         'Le projet devient alors une enquête : des années de correspondances, d’appels et de rendez-vous avec les bureaux des députés, des ministères et de la présidence. Ces archives deviennent à leur tour la matière d’autres pièces.']},
 
-      {k:'chapitre', h:'Les pièces nées du projet', p:'2022 — 2025'},
+      {k:'chapitre', h:'Les pièces nées du projet', p:'2022 — 2026'},
       {k:'bandeau', id:'emission', img:'images/emission-8.jpg'},
       {k:'video', titre:'Avez-vous des problèmes ?', sous:'Micros-trottoirs · Mai 2024', leg:'Avez-vous des problèmes ?'},
       {k:'bandeau', id:'miss', img:'images/miss-culture.jpg', pos:'50% 6%'},
+      {k:'texte', h:'Karambolage', p:[
+        'Une satire en cours de montage, qui emprunte le format d’une émission d’Arte. Au départ, une blague, et une façon d’ouvrir mes archives du Palais-Bourbon.',
+        'Elle a pourtant révélé ce que tout le projet interroge : <mark>il suffit d’un format crédible, ou d’un logo, pour qu’un récit le devienne.</mark> Ici, le logo d’une institution médiatique.',
+        'Mis bout à bout, ces petits objets vidéo forment une étude de terrain : ils observent comment l’image fabrique la confiance.']},
+      {k:'image', src:'images/karambolage.jpg', leg:'Karambolage · en cours de montage', large:true},
 
       {k:'chapitre', h:'L’assemblée citoyenne', p:'Aujourd’hui'},
       {k:'texte', h:'Les habitants prennent place', p:[
         'L’idée, aujourd’hui, est de constituer L’Assemblée de Molière avec des habitants des quartiers prioritaires de la ville. Pendant un an, ils participent à des ateliers de théâtre : écriture, incarnation, interprétation et jeu.',
         'Ils partent de leur quotidien, de leurs préoccupations et de leurs combats, pour en faire des discours parlementaires. <mark>Ils sont les auteurs et les interprètes de leur propre parole politique.</mark>',
         'Au terme de cette année, ce sont eux, L’Assemblée de Molière. Ils siègent en séance extraordinaire, face aux élus, dans un lieu de pouvoir.']},
+      {k:'recit', h:'Le parcours', sous:'2027, huit ateliers itinérants dans Paris', dates:[
+        ['Mars — Nov.','Huit ateliers','Dans des lieux de quartier des 8e, 9e, 17e et 18e arrondissements. Douze à quinze habitants par séance, sans expérience du théâtre.'],
+        ['3 heures','Une séance','Prise de parole et débat, écriture du discours, direction d’acteur, puis l’assemblée elle-même : chacun monte à la tribune. <mark>Les témoignages deviennent des interventions parlementaires.</mark>'],
+        ['Août','Le montage','Relire, structurer et assembler les discours nés des premiers ateliers.'],
+        ['Déc. 2027','La restitution','Une séance publique réunit la troupe des volontaires.'],
+        ['2028','Le spectacle','La création de L’Assemblée de Molière ou l’Impromptu(e) du Palais-Bourbon.']]},
       {k:'bandeau', id:'atelier', img:'images/moliere-palais.jpg'},
 
       {k:'chapitre', h:'Pourquoi Molière', p:'De 1658 à nos jours'},
