@@ -25,12 +25,15 @@
     li.innerHTML = `<a href="${o.lien || 'projet.html#' + o.id}"><img alt="" src="images/pictos/${o.id}.webp" style="--i:${i}"><span class="nom"><b>${o.t}</b>${COMPLET.includes(o.id) ? `<i>${o.s.replace('-', '\u2011')}</i>` : ''}${o.ar ? `<i lang="ar" dir="rtl">${o.ar}</i>` : ''}${o.lien ? '' : `<small>${o.y}</small>`}</span></a>`;
     li.className = o.id; liste.append(li); const a = li.firstChild, p = {o, i, k, a, angle:PLACE[o.id] ?? i * 137}; a.style.setProperty('--k', o.haut ? ANS.length - 1 : k);
     const allumer = oui => anneaux.forEach((g, n) => ANS[n] >= (o.depuis || +o.y) && ANS[n] <= (o.fin || +o.y) && g.classList.toggle(o.depuis ? 'trace' : 'actif', oui));
-    a.onpointerenter = e => e.pointerType === 'mouse' && allumer(true); a.onfocus = () => a.matches(':focus-visible') && allumer(true); a.onpointerleave = a.onblur = () => allumer(false); return p; });
+    a.onpointerenter = e => e.pointerType === 'mouse' && allumer(true); a.onfocus = () => a.matches(':focus-visible') && allumer(true); a.onpointerleave = a.onblur = () => p !== choisi && allumer(false); p.allumer = allumer; return p; });
+  /* sur téléphone, quelques œuvres s’écartent un peu pour ne pas se toucher */
+  const PLACE_TEL = {csan:118, tsahal:46};
+  let choisi = null;
 
   let R, W, H, cx, cy, milieux, petit, RY;
   function mesurer(){
     W = scene.clientWidth; petit = W < 820; scene.style.height = ''; H = scene.clientHeight; cx = W / 2; let rx = W * .487, ry = H * .445;
-    if (petit) { rx = W * .485; ry = Math.min(rx * 1.12, 420); cy = 178 + ry; H = cy + ry + 74; scene.style.height = H + 'px'; R = W * .125; }
+    if (petit) { rx = W * .485; ry = Math.min(rx * 1.12, 420); cy = 178 + ry; H = cy + ry + 150; scene.style.height = H + 'px'; R = W * .125; }
     else { cy = H * .54; R = Math.max(58, Math.min(106, W / 14.5, H / 8.2)); }
     [['--r', R], ['--cx', cx], ['--cy', cy]].forEach(([n, v]) => scene.style.setProperty(n, v + 'px')); const bords = (petit ? BORDS_TEL : BORDS).map(f => [rx * f, ry * f]); RY = ry;
     milieux = ANS.map((_, k) => [0, 1].map(i => (bords[k][i] + bords[k + 1][i]) / 2));
@@ -43,7 +46,7 @@
   /* Peinture et Dessins se font face : leur titre se loge entre deux lignes grises, jamais dessus, et l’icône se pose au-dessus. Dessins est un peu à droite, pour laisser les dates au centre */
   const entre = p => { const ry = RY, r = petit ? R : Math.min(R * .9, (ry * .275 - 14) * .95); p.a.style.setProperty('--r', r + 'px'); return [cx + R * (petit ? 0 : p.o.droite || 0), cy - ry * (petit ? p.o.haut < 0 ? -.82 : .8 : p.o.haut) - (petit ? 0 : 14 + r * .52)]; };
   /* les titres restent en place ; seules les icônes flottent, à peine (oeuvres.css). Le milieu du titre est posé sur la ligne de son année, l’icône juste au-dessus */
-  const poser = () => { P.forEach(p => { p.a.style.removeProperty('--r'); const a = p.angle * RAD, [rx, ry] = milieux[p.k], [x, y] = p.o.haut ? entre(p) : [Math.min(W - R * (petit ? .62 : 0), cx + Math.cos(a) * rx), cy - Math.sin(a) * ry - (petit ? 0 : R * .52 + p.a.lastChild.offsetHeight / 2)]; p.a.style.transform = `translate(${x}px,${y}px)`; p.x = x; p.y = y; }); degager(); };
+  const poser = () => { P.forEach(p => { p.a.style.removeProperty('--r'); const a = ((petit && PLACE_TEL[p.o.id]) || p.angle) * RAD, [rx, ry] = milieux[p.k], [x, y] = p.o.haut ? entre(p) : [Math.min(W - R * (petit ? .62 : 0), cx + Math.cos(a) * rx), cy - Math.sin(a) * ry - (petit ? 0 : R * .52 + p.a.lastChild.offsetHeight / 2)]; p.a.style.transform = `translate(${x}px,${y}px)`; p.x = x; p.y = y; }); degager(); };
   /* les lignes grises s’interrompent derrière les titres, comme les courbes d’une carte */
   const degager = () => { const z = petit ? 0 : fond.getBoundingClientRect().width / W || 1, noms = petit ? [] : P.map(p => { const n = p.a.lastChild, l = Math.max(...[...n.children].filter(e => e.tagName !== 'SMALL').map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width / z; })); return [p.x - cx, p.y - cy + n.offsetTop + n.offsetHeight / 2, l / 2, n.offsetHeight / 2]; });
     anneaux.forEach((g, k) => { const [rx, ry] = milieux[k], trous = noms.filter(([x, y, l, h]) => { let dans = 0, hors = 0; for (let i = -6; i <= 6; i++) for (const j of [-1, 0, 1]) Math.hypot((x + i / 6 * l) / rx, (y + j * h) / ry) < 1 ? dans = 1 : hors = 1; return dans && hors; });
@@ -73,7 +76,7 @@
   ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, e => { doigts.delete(e.pointerId); prise = null; scene.classList.remove('tenu'); }));
   scene.addEventListener('click', e => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; return; }
     if (e.target.closest('.outils')) return; const r = scene.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, lien = e.target.closest('#orbites a');
-    if (entier() && lien && e.detail) { e.preventDefault(); const p = P.find(p => p.a === lien), m = new DOMMatrix(getComputedStyle(lien).transform); but = {x:W / 2 - m.e * 2.6, y:H / 2 - m.f * 2.6, z:2.6}; aller(); return; }   // vu de loin, un doigt sur une icône s’en approche ; de près, il ouvre l’œuvre
+    if (petit && lien && e.detail) { const p = P.find(p => p.a === lien); if (p !== choisi) { e.preventDefault(); choisir(p); } return; }   // sur téléphone, un premier appui présente l’œuvre dans le cartel, le second l’ouvre
     if (petit && !e.target.closest('a')) { const t = performance.now(); if (touche && t - touche < 320) { but.z > 1 ? reculer() : viser(x, y, 2.6); touche = null; } else touche = t; } }, true);
   scene.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => viser(W / 2, petit ? cy : H / 2, but.z * (b.dataset.zoom > 0 ? 1.7 : 1 / 1.7)));
   scene.addEventListener('dragstart', e => e.preventDefault());
@@ -84,6 +87,18 @@
 
   /* sur téléphone, les titres sont aussi en liste sous le système */
   const titres = document.createElement('ul'); titres.className = 'titres wrap'; titres.innerHTML = TOUT.map(o => `<li><a href="${o.lien || 'projet.html#' + o.id}"><b>${o.t}</b><span>${o.lien ? '2018 — 2024' : o.y}</span></a></li>`).join(''); scene.after(titres);
+
+  /* sur téléphone, les noms ne sont pas posés sur les orbites (ils s’y chevauchent) : un cartel, comme au musée, présente l’œuvre touchée */
+  const cartel = document.createElement('div'); cartel.className = 'cartel';
+  cartel.innerHTML = `<button type="button" class="prec" aria-label="Œuvre précédente"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><a class="fiche" href="#"><span class="mono">Touchez une icône</span><b>Œuvres</b><i>ou suivez les flèches</i></a><button type="button" class="suiv" aria-label="Œuvre suivante"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>`;
+  scene.append(cartel); const fiche = cartel.querySelector('.fiche');
+  fiche.onclick = e => { if (!choisi) { e.preventDefault(); choisir(P[0]); } };
+  function choisir(p){ if (choisi) { choisi.allumer(false); choisi.a.classList.remove('choisi'); } choisi = p; p.allumer(true); p.a.classList.add('choisi'); scene.classList.add('focus');
+    const o = p.o; fiche.href = p.a.getAttribute('href'); fiche.innerHTML = `<span class="mono">${o.lien ? o.s : o.y}</span><b>${o.t}</b><i>${o.lien ? 'La série' : o.s.replace('-', '‑')}</i><em>Voir ↗</em>`;
+    fiche.animate?.([{opacity:0, translate:'0 6px'}, {opacity:1, translate:'0 0'}], {duration:280, easing:'ease-out'});
+    if (but.z > 1) { const m = new DOMMatrix(getComputedStyle(p.a).transform); but = {x:W / 2 - m.e * but.z, y:cy - m.f * but.z, z:but.z}; aller(); } }
+  cartel.querySelector('.prec').onclick = () => choisir(P[((choisi ? P.indexOf(choisi) : 0) - 1 + P.length) % P.length]);
+  cartel.querySelector('.suiv').onclick = () => choisir(P[choisi ? (P.indexOf(choisi) + 1) % P.length : 0]);
 
   /* ---------- L’entrée : le système se déploie, et chaque œuvre arrive avec son orbite ---------- */
   const garde = (n, v) => { try { return v === undefined ? sessionStorage.getItem(n) : sessionStorage.setItem(n, v); } catch { return v === undefined && n === 'oeuvres-vue' && /projet|peinture|dessins/.test(document.referrer) ? '1' : null; } };
