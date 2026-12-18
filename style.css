@@ -1079,3 +1079,18 @@ summary + .r-date{margin-top:34px}
 .contact-grille{grid-template-columns:1.3fr 1fr 1fr 1fr}
 @media (max-width:1100px){.contact-grille{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.contact-grille{grid-template-columns:1fr}}
+
+/* ---------- Accueil : quatrième carte, Ateliers et transmission ---------- */
+.suite-pages{grid-template-columns:repeat(4,1fr)}
+.suite-pages a.r4{background:linear-gradient(165deg,#effbf5,#d3f0e1 55%,#b9e5ce);color:var(--vert-encre)}
+.suite-pages a.r4 span{color:var(--vert-encre);opacity:.8}
+@media (max-width:900px){.suite-pages{grid-template-columns:repeat(2,1fr)}.suite-pages a.r3{grid-column:auto}}
+
+/* Bouton « Lire le mémoire » : verre rose-gris, plus doux que le fuchsia de Contact */
+.glace-btn.rose-gris{background:linear-gradient(160deg,rgba(243,228,234,.96) 0%,rgba(222,196,208,.93) 45%,rgba(198,166,181,.95) 100%)!important;color:#4A2233!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -10px 22px -14px rgba(90,40,60,.45),inset 0 0 0 1px rgba(255,255,255,.3),0 18px 40px -24px rgba(90,40,60,.5)!important}
+
+/* Page Ateliers et transmission : photos à angles droits, et grandes dans la visionneuse */
+.transmission .p-galerie.mur img{border-radius:0}
+.transmission .v-scene img{width:auto;height:calc(100svh - 110px);max-width:94vw;object-fit:contain;border-radius:0}
+.transmission .visionneuse.multi .v-scene img{height:calc(100svh - 200px);max-width:calc(100vw - 160px)}

@@ -54,14 +54,15 @@ function cinema(racine, an){
   if (!racine) return cinema(document, '');
   const id = location.hash.slice(1) || new URLSearchParams(location.search).get('p') || O[0].id;
   window.addEventListener('hashchange', () => location.reload());
-  const i = Math.max(0, O.findIndex(o => o.id === id));
-  const o = O[i];
+  const SEULE = window.PAGE_SEULE;   // page hors atlas (Ateliers et transmission) : mêmes blocs, sans œuvre précédente ni suivante
+  const i = SEULE ? 0 : Math.max(0, O.findIndex(o => o.id === id));
+  const o = SEULE || O[i];
   const TEINTES = {2018:'#F3B6D0',2019:'#EE9DC1',2021:'#E982B0',2022:'#E5609C',2023:'#E44D94',2024:'#E23A8B',2025:'#E6007E',2026:'#B8005E'};
-  const COULEURS = {hamlet:'#B7B4F2', cleo:'#F2B45C', moliere:'#A9DDBB', emission:'#9DBFF5', fete:'#FFD65C', tsahal:'#5C7DFF', polysemie:'#9DB8F2', zone:'#8FDDE0', miss:'#F5A3C7', csan:'#F0705F', atelier:'#FFB08A', icono:'#C9B8E8'};
+  const COULEURS = {hamlet:'#B7B4F2', cleo:'#F2B45C', moliere:'#A9DDBB', emission:'#9DBFF5', fete:'#FFD65C', tsahal:'#5C7DFF', polysemie:'#9DB8F2', zone:'#8FDDE0', miss:'#F5A3C7', csan:'#F0705F', atelier:'#FFB08A', icono:'#C9B8E8', culture:'#C7A8F5', transmission:'#9FDDBE'};
   document.body.style.setProperty('--c', COULEURS[o.id]);
   const VERRE = {tsahal:'#5C7DFF', zone:'#6FCFD6', hamlet:'#A9A4F0', cleo:'#F2A65C'}; if (VERRE[o.id]) document.body.style.setProperty('--v', VERRE[o.id]);   // couleur de la visionneuse, rose sinon
   document.title = `${o.t} · Linda Zineb Kaine`;
-  racine.style.setProperty('--teinte', TEINTES[o.y]);
+  racine.style.setProperty('--teinte', TEINTES[o.y] || TEINTES[2026]);
 
   const fig = (src, leg, credit, r) => `<figure${r ? ` style="--r:${r}"` : ''}><img src="${src}" alt="${(leg || '').replace('<br>', ', ')}" loading="lazy">${leg || credit ? `<figcaption><span>${leg || ''}</span>${credit ? `<span class="credit">${credit}</span>` : ''}</figcaption>` : ''}</figure>`;
 
@@ -112,7 +113,7 @@ function cinema(racine, an){
 
   const prec = O[(i - 1 + O.length) % O.length], suiv = O[(i + 1) % O.length];
   racine.innerHTML = `
-    <a class="p-retour" href="oeuvres.html">← Toutes les œuvres</a>
+    ${SEULE ? '' : '<a class="p-retour" href="oeuvres.html">← Toutes les œuvres</a>'}
     <div class="p-tete">
       <div>
         <span class="p-an">${o.y}</span>
@@ -124,10 +125,10 @@ function cinema(racine, an){
     </div>
     <p class="p-lead">${o.lead}</p>
     <div class="p-corps">${o.blocs.map(bloc).join('')}</div>
-    <nav class="p-suite" aria-label="Autres œuvres">
+    ${SEULE ? '' : `<nav class="p-suite" aria-label="Autres œuvres">
       <a href="projet.html#${prec.id}"><span>← Œuvre précédente</span><b>${prec.t}</b></a>
       <a href="projet.html#${suiv.id}"><span>Œuvre suivante →</span><b>${suiv.t}</b></a>
-    </nav>`;
+    </nav>`}`;
 
   cinema(racine, o.y);
   racine.querySelectorAll('.p-lire button').forEach(b => b.onclick = () => liseuse(o.t));

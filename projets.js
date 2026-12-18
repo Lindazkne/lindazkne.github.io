@@ -2,7 +2,7 @@
    Pour ajouter une œuvre : copier un bloc, changer l'id, et la frise comme la page se mettent à jour. */
 const PERIODES = [
   {t:'Pendant les études · EnsAD', de:'hamlet', a:'emission'},
-  {t:'Depuis le diplôme', de:'tsahal', a:'atelier'}
+  {t:'Depuis le diplôme', de:'tsahal', a:'culture'}
 ];
 
 const O = [
@@ -164,7 +164,7 @@ const O = [
         ['images/emission-5.jpg','Archives projetées'],['images/emission-6.jpg','Pendant l’émission']]},
       {k:'galerie', cols:3, credit:'© Béryl&nbsp;Libault', imgs:[
         ['images/emission-7.jpg','Interlude'],['images/emission-4.jpg','La régie'],['images/emission-9.jpg','Revue de presse détournée']]},
-      {k:'liens', h:'Les projets reliés', ids:['moliere','atelier','csan','miss']}
+      {k:'liens', h:'Les projets reliés', ids:['culture','moliere','atelier','csan','miss']}
     ]},
 
   {id:'polysemie', y:'2021', t:'Une vie en polysémie', s:'Mémoire', type:'Mémoire de recherche', lieu:'EnsAD, Paris',
@@ -235,6 +235,7 @@ const O = [
       {k:'texte', h:'Une question-seuil', p:[
         'La discussion commence légèrement, puis une question la fait basculer : <mark>« As-tu déjà tué ? »</mark> L’interlocuteur quitte la posture collective, celle de l’uniforme et de l’obéissance, pour revenir à un acte précis. Les silences s’installent, les mots se raréfient, et souvent il coupe l’appel.']},
       {k:'galerie', cols:2, credit:'© Meddy&nbsp;Aït', imgs:[['images/tsahal-visiteurs.jpg','Les visiteurs face à l’écran'],['images/tsahal-ecran.jpg','Vue de l’installation']]},
+      {k:'galerie', cols:2, fond:'mur', imgs:[['images/tsahal-tesson-1.jpg','Le poste de jeu, galerie Tesson',.61],['images/tsahal-tesson-2.jpg','Le poste de jeu, galerie Tesson',.72]]},
       {k:'texte', h:'La guerre virtualisée', p:[
         'Tsahal Videogame reprend les outils de la guerre à distance : l’interface, la webcam, la vue du drone, les codes du war game. L’artiste <mark>les retourne vers les soldats et leur tend un miroir</mark>.',
         'Le projet rejoint les recherches de <b>Harun Farocki</b>. Dans <i>War at a Distance</i> (2003), il étudie les images produites par les machines de guerre et la distance qu’elles installent avec l’acte. Dans <i>Serious Games</i> (2009-2010), il filme l’armée américaine, qui entraîne ses soldats sur des jeux vidéo puis soigne leurs traumatismes avec des simulations.',
@@ -274,6 +275,7 @@ const O = [
         'Zone de contact s’inscrit dans une recherche plus large : <mark>activer des espaces qui laissent place à la parole et au dialogue</mark>, autour de sujets qui touchent tout le monde. Ici, tous les Marocains.',
         'Le cybercafé était déjà l’un de ces espaces. C’est là que les familles gardaient le lien entre la France et le Maroc. L’installation lui rend cet usage.']},
       {k:'galerie', cols:2, imgs:[['images/zone/05.jpg','La cabine',.66],['images/zone/03.jpg','Le poste',.66]]},
+      {k:'galerie', cols:2, imgs:[['images/zone/06.jpg','Dans la cabine, le soir du vernissage',1.5],['images/zone/07.jpg','Le cybercafé dans l’exposition',1.5]]},
       {k:'presse', img:'images/zone/presse.jpg', media:'Bondy Blog', t:'La diaspora marocaine s’expose à l’Art Fair de Marrakech', par:'Najat Saidi', date:'1ᵉʳ février 2025', cit:'Je voulais créer un dialogue entre les Marocains sur l’immigration', p:'L’article présente l’exposition Nostalgie du présent, qui réunit seize artistes de la diaspora marocaine d’Europe, et s’arrête dans le cybercafé de Linda Zineb Kaine.'}
     ]},
 
@@ -332,6 +334,26 @@ const O = [
         'Le parcours doit se conclure par une grande restitution dans un lieu de pouvoir, envisagée en 2028 : l’hôtel de ville, ou l’Assemblée nationale, qui était le point de départ.']},
       {k:'bientot', h:'Les étapes', p:'Le projet est en cours. Les lieux et les dates seront annoncés ici.'},
       {k:'liens', h:'Les projets reliés', ids:['moliere','csan','miss','emission']}
+    ]},
+  {id:'culture', y:'2026', depuis:2026, fin:2027, t:'Culture et vous', s:'Avez-vous des problèmes ?', type:'Spectacle immersif et participatif', lieu:'Maison de la Conversation, Paris',
+    vignette:'images/emission.jpg', theme:['En cours', 'Ateliers et transmission'],
+    meta:[['Dates','Mars — avril 2027'],['Lieu','Maison de la Conversation, Paris 18ᵉ'],['Forme','Ateliers d’écriture et spectacle'],['Public','Jeunes de 15 à 25 ans'],['Statut','En cours de confirmation']],
+    lead:'La nouvelle version de l’émission spéciale « Culture et vous », écrite avec des jeunes du 18ᵉ arrondissement, à partir de l’actualité qu’ils veulent mettre en avant.',
+    blocs:[
+      {k:'texte', h:'Le projet', p:[
+        'Culture et vous revient sur un plateau, avec la question de mes micros-trottoirs : <mark>« Avez-vous des problèmes ? Si oui, qui est responsable ? »</mark>',
+        'Le spectacle se construit au travers d’ateliers d’écriture avec des jeunes, sur l’actualité qu’eux-mêmes veulent mettre en avant. Leurs textes alimentent l’émission, pour retranscrire les attentes de personnes peu représentées.',
+        'Comme en 2022, l’émission rejoue les codes d’un plateau de télévision en direct. Le public y prend part : c’est un spectacle immersif et participatif.']},
+      {k:'recit', h:'Le parcours', sous:'2027, six ateliers puis le spectacle', dates:[
+        ['Mars — avril','Six ateliers','Trois ateliers par mois à la Maison de la Conversation, avec des jeunes de 15 à 25 ans.'],
+        ['Séance 1','L’introduction','Présentation du projet et de l’émission.'],
+        ['Séances 2 à 5','L’écriture','Écriture et construction du spectacle : réécriture, essais à l’oral.'],
+        ['Séance 6','Le filage','Le spectacle joué de bout en bout.'],
+        ['Fin avril','Le spectacle','La restitution, dans la grande salle de la Maison de la Conversation.']]},
+      {k:'texte', h:'Et ensuite', p:[
+        'Le projet commence avec les jeunes du 18ᵉ, autour de chez moi, dans le quartier Amiraux-Simplon-Poissonniers. Il doit ensuite se poursuivre avec d’autres lieux culturels, comme les centres d’animation.']},
+      {k:'bientot', h:'Les dates', p:'Le projet est en cours de confirmation. Les dates seront annoncées ici.'},
+      {k:'liens', h:'Les projets reliés', ids:['emission','moliere','atelier','csan']}
     ]}
 ];
 

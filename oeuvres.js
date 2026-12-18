@@ -9,7 +9,7 @@
 
   /* place de chaque œuvre sur son orbite, en degrés (0 = à droite, 90 = en haut) */
   const COMPLET = ['hamlet', 'emission', 'moliere', 'peinture', 'dessins'];   // ceux dont le sous-titre s’affiche
-  const PLACE = {atelier:180, zone:350, polysemie:31, csan:90, miss:300, tsahal:58, emission:143, fete:243, moliere:197, cleo:320, hamlet:3, peinture:90};
+  const PLACE = {culture:0, atelier:180, zone:350, polysemie:31, csan:90, miss:300, tsahal:58, emission:143, fete:243, moliere:197, cleo:320, hamlet:3, peinture:90};
   /* bord de chaque anneau, du centre à l’extérieur (1 = le bord du rose) : le dernier est plus large, pour laisser une marge */
   const BORDS_TEL = [.2, .218, .236, .254, .272, .37, .455, .535, .605, .68, .755, .815, .895, 1];
   const BORDS = [.13, .17, .21, .25, .29, .37, .445, .51, .585, .67, .75, .81, .885, 1];
