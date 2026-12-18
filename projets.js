@@ -321,37 +321,66 @@ const O = [
       {k:'bandeau', id:'moliere', img:'images/moliere-poster.jpg'}
     ]},
 
-  {id:'atelier', y:'2026', depuis:2026, fin:2028, t:'Atelier itinérant', s:'Autour de L’Assemblée de Molière', type:'Atelier participatif', lieu:'En cours',
-    vignette:'images/moliere-palais.jpg', theme:['Institutions', 'En cours'],
-    meta:[['Depuis','2026'],['Forme','Atelier itinérant et participatif'],['Prolonge','L’Assemblée de Molière']],
+  {id:'atelier', y:'2026', depuis:2026, fin:2028, t:'Atelier itinérant', s:'Les Ateliers de l’Assemblée de Molière', type:'Laboratoire citoyen', lieu:'Paris, puis Île-de-France',
+    vignette:'images/moliere-palais.jpg', theme:['Institutions', 'En cours', 'Ateliers et transmission'],
+    meta:[['Depuis','2026'],['Forme','Laboratoire citoyen, ateliers itinérants'],['Public','Adultes et publics intergénérationnels'],['Prolonge','L’Assemblée de Molière']],
     lead:'Des habitants forment une assemblée citoyenne et prennent la parole face aux élus, qui redeviennent, le temps d’une séance, des habitants.',
     blocs:[
+      {k:'texte', h:'Un laboratoire citoyen', p:[
+        'Les Ateliers de l’Assemblée de Molière sont un laboratoire citoyen. L’artiste travaille avec les habitants autour des sujets qui leur importent : ce qu’ils vivent dans leur quartier, leurs questions, leurs revendications.',
+        'Ensemble, ils en font des discours et des propositions, travaillent la prise de parole en public et constituent peu à peu une assemblée : l’Assemblée de Molière. Les habitants y deviennent <mark>acteurs, au sens propre comme au sens civique</mark>.']},
       {k:'texte', h:'Un miroir sociétal', p:[
         'Au départ, il y a l’idée d’amener les députés <mark>face à un miroir</mark> : une institution parallèle, L’Assemblée de Molière, qui peut incarner à la fois les gens de pouvoir et les gens du peuple.',
-        'Aujourd’hui, les habitants deviennent eux-mêmes les élus de L’Assemblée de Molière. D’atelier en atelier, ils la constituent, puis la représentent face aux véritables élus.',
+        'L’Assemblée de Molière ou l’Impromptu(e) du Palais-Bourbon est d’abord un projet de spectacle interinstitutionnel : plusieurs pièces de Molière réécrites en une session extraordinaire présidée par Molière, pensée pour être jouée à l’Assemblée nationale, face aux députés. Le projet s’est transformé en laboratoire citoyen : ce sont désormais les habitants qui constituent l’Assemblée de Molière.',
         'Le temps d’une pièce, <mark>chacun se met à la place de l’autre</mark>. Les habitants portent de véritables revendications, dans les codes du monde politique. Les élus, eux, les écoutent en habitants.']},
+      {k:'recit', h:'Le déroulé', sous:'Six étapes, jusqu’à la restitution publique', dates:[
+        ['1','Présentation','Présentation du projet, de l’artiste et du contexte.'],
+        ['2','Recueil de la parole','Discussion collective autour des sujets qui importent aux participants.'],
+        ['3','Écriture','Discours et propositions rédigés collectivement, nourris de la verve de Molière.'],
+        ['4','Interprétation','Prise de parole, posture de l’orateur, travail de la joute verbale.'],
+        ['5','Répétition générale','L’ensemble des participants se réunit pour une répétition complète.'],
+        ['6','Restitution publique','L’Assemblée de Molière, constituée par les habitants, fait face à l’Assemblée nationale : deux hémicycles en miroir.']]},
+      {k:'texte', h:'Public et format', p:[
+        'Les ateliers s’adressent aux adultes et aux publics intergénérationnels. Ils sont itinérants et se déploient dans différents quartiers de Paris, puis en Île-de-France : tiers-lieux, espaces culturels, centres Paris Anim’, associations culturelles.',
+        'Le projet s’inscrit dans une démarche d’éducation populaire et d’éducation à la citoyenneté, au croisement de la création artistique et de la participation citoyenne.']},
+      {k:'texte', h:'Les objectifs', p:[
+        'Faire des habitants des habitants-acteurs : acteurs de la scène et <mark>acteurs du débat public</mark>.',
+        'Donner la parole à des habitants peu représentés et la porter jusqu’aux élus.',
+        'Faire comprendre de l’intérieur le fonctionnement et les codes de la représentation politique.',
+        'Créer du lien et une nouvelle forme de dialogue entre habitants et élus.']},
+      {k:'texte', h:'Le workshop costumes', p:[
+        'Un workshop costumes est imaginé en parallèle, entre Casa 93 et l’atelier vêtement de l’EnsAD, pour concevoir les costumes et accessoires de l’Assemblée de Molière.']},
       {k:'texte', h:'La restitution', p:[
         'Le parcours doit se conclure par une grande restitution dans un lieu de pouvoir, envisagée en 2028 : l’hôtel de ville, ou l’Assemblée nationale, qui était le point de départ.']},
       {k:'bientot', h:'Les étapes', p:'Le projet est en cours. Les lieux et les dates seront annoncés ici.'},
-      {k:'liens', h:'Les projets reliés', ids:['moliere','csan','miss','emission']}
+      {k:'liens', h:'Les projets reliés', ids:['moliere','culture','csan','miss','emission']}
     ]},
   {id:'culture', y:'2026', depuis:2026, fin:2027, t:'Culture et vous', s:'Avez-vous des problèmes ?', type:'Spectacle immersif et participatif', lieu:'Maison de la Conversation, Paris',
     vignette:'images/emission.jpg', theme:['En cours', 'Ateliers et transmission'],
-    meta:[['Dates','Mars — avril 2027'],['Lieu','Maison de la Conversation, Paris 18ᵉ'],['Forme','Ateliers d’écriture et spectacle'],['Public','Jeunes de 15 à 25 ans'],['Statut','En cours de confirmation']],
-    lead:'La nouvelle version de l’émission spéciale « Culture et vous », écrite avec des jeunes du 18ᵉ arrondissement, à partir de l’actualité qu’ils veulent mettre en avant.',
+    meta:[['Dates','Mars — avril 2027'],['Lieu','Maison de la Conversation, Paris 18ᵉ'],['Forme','Atelier d’écriture et spectacle, environ 1 h'],['Public','Jeunes de 15 à 25 ans'],['Statut','En cours de confirmation']],
+    lead:'Une fausse émission de télévision en direct, qui aborde des sujets de société et d’actualité. Le public est invité à participer en réagissant aux sujets abordés pendant l’émission.',
     blocs:[
-      {k:'texte', h:'Le projet', p:[
-        'Culture et vous revient sur un plateau, avec la question de mes micros-trottoirs : <mark>« Avez-vous des problèmes ? Si oui, qui est responsable ? »</mark>',
-        'Le spectacle se construit au travers d’ateliers d’écriture avec des jeunes, sur l’actualité qu’eux-mêmes veulent mettre en avant. Leurs textes alimentent l’émission, pour retranscrire les attentes de personnes peu représentées.',
-        'Comme en 2022, l’émission rejoue les codes d’un plateau de télévision en direct. Le public y prend part : c’est un spectacle immersif et participatif.']},
-      {k:'recit', h:'Le parcours', sous:'2027, six ateliers puis le spectacle', dates:[
-        ['Mars — avril','Six ateliers','Trois ateliers par mois à la Maison de la Conversation, avec des jeunes de 15 à 25 ans.'],
-        ['Séance 1','L’introduction','Présentation du projet et de l’émission.'],
-        ['Séances 2 à 5','L’écriture','Écriture et construction du spectacle : réécriture, essais à l’oral.'],
-        ['Séance 6','Le filage','Le spectacle joué de bout en bout.'],
-        ['Fin avril','Le spectacle','La restitution, dans la grande salle de la Maison de la Conversation.']]},
+      {k:'texte', h:'Le spectacle', p:[
+        'Culture et vous est un spectacle immersif et participatif d’environ 1 h, qui prend la forme d’une fausse émission de télévision jouée comme un vrai tournage. Le public s’installe face au plateau, un chauffeur de salle le fait applaudir, le générique se lance.',
+        'La présentatrice reçoit Linda Zineb Kaine, dans son propre rôle, et deux invités joués par des comédiens : un éditorialiste pour qui le théâtre n’a rien à faire dans un lieu de pouvoir, et un comédien qui le défend. Ensemble, ils retracent l’histoire vraie du projet, nourrie d’archives réelles : entretiens filmés avec des figures du pouvoir, échanges avec les services de communication, et une capsule de micros-trottoirs avec des riverains.',
+        'Le fil conducteur est une question posée aux passants, puis au public : <mark>« Avez-vous des problèmes ? Si oui, qui est responsable de vos problèmes ? »</mark> À quelques semaines de l’élection présidentielle, l’émission demande : la politique est-elle, ou fait-elle, théâtre ? Et le pouvoir nous écoute-t-il encore ?',
+        'Dans une seconde partie, le dispositif se renverse : ce sont les spectateurs qui parlent. Ils réagissent à ce qu’ils viennent de voir, répondent aux questions posées pendant l’émission et interrogent les intervenants.']},
+      {k:'texte', h:'Pourquoi', p:[
+        'L’ambition est de faire du théâtre un acteur du véritable débat public et de redonner la parole aux citoyens à travers le spectacle vivant. Le spectacle joue sur le vrai et le faux : le public adhère au cadre de l’émission, puis découvre que le sujet et les archives sont authentiques, qu’il est lui-même acteur de la mise en scène, et cherche à <mark>discerner le vrai du faux</mark>.',
+        'Ce basculement invite à réfléchir à la façon dont les images, les plateaux télé et les discours politiques fabriquent notre opinion. Le théâtre devient un lieu où l’on s’exerce au débat public.']},
+      {k:'texte', h:'L’atelier d’écriture', p:[
+        'En amont de la représentation, un atelier d’écriture invite les 15-25 ans à nourrir l’émission. L’émission s’appuie sur des éléments déjà réalisés, dont des micros-trottoirs, diffusés tels quels. Les participants écrivent les séquences nouvelles à partir des sujets qu’ils souhaitent aborder, puis construisent l’émission autour de ces textes.',
+        'L’atelier propose ainsi une première approche de la culture politique : comprendre comment l’information se fabrique, <mark>se forger un point de vue</mark> et prendre la parole en public.']},
+      {k:'recit', h:'Le déroulé des séances', sous:'Six séances en mars et avril, une par semaine', dates:[
+        ['Séance 1','Introduction au projet','Présentation de l’atelier et de l’émission. Visionnage d’un extrait de l’émission spéciale et des micros-trottoirs, puis échange sur ce qui a été vu.'],
+        ['Séance 2','Écriture','À partir de la question « Avez-vous des problèmes ? Si oui, qui est responsable ? », temps d’écriture individuel sur un sujet choisi par chacun, puis lecture à voix haute.'],
+        ['Séance 3','Construction de l’émission','Répartition des textes dans les rubriques, choix de l’ordre des séquences et de la place des micros-trottoirs, attribution des rôles.'],
+        ['Séance 4','Réécriture','Relecture de chaque texte à sa place dans l’émission, écriture des transitions, assemblage d’un texte complet.'],
+        ['Séance 5','Mise à l’oral','Textes dits à voix haute sur le plateau, essais de ton, de rythme et de placement, travail de l’adresse au public.'],
+        ['Séance 6','Filage','L’émission jouée du début à la fin dans la grande salle, derniers ajustements avant la restitution.'],
+        ['Fin avril','La restitution','La version de l’émission nourrie par les textes des participants est présentée dans la grande salle de la Maison de la Conversation. Les participants qui le souhaitent prennent la parole depuis le public.']]},
       {k:'texte', h:'Et ensuite', p:[
-        'Le projet commence avec les jeunes du 18ᵉ, autour de chez moi, dans le quartier Amiraux-Simplon-Poissonniers. Il doit ensuite se poursuivre avec d’autres lieux culturels, comme les centres d’animation.']},
+        'Le projet commence avec les jeunes du 18ᵉ, dans le quartier Amiraux-Simplon-Poissonniers. Il doit ensuite se poursuivre avec d’autres lieux culturels, comme les centres d’animation.']},
       {k:'bientot', h:'Les dates', p:'Le projet est en cours de confirmation. Les dates seront annoncées ici.'},
       {k:'liens', h:'Les projets reliés', ids:['emission','moliere','atelier','csan']}
     ]}
